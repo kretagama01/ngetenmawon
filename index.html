@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InfoST</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;600&family=Uncial+Antiqua&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div id="app">
+        <!-- Hero Section -->
+        <section class="hero" id="hero-section">
+            <div class="hero-top-text">ATAS BERKAT ROCHMAT ALLOH YANG MAHA KUASA</div>
+            <div id="hero-media"></div>
+            <div class="hero-overlay"></div>
+            <button id="mute-toggle" class="mute-btn">
+                <i data-lucide="volume-x"></i>
+            </button>
+        </section>
+
+        <!-- Info Bar Section -->
+        <div class="info-bar-container">
+            <div class="info-bar" id="info-bar">
+                <!-- Text will be injected here -->
+            </div>
+        </div>
+
+        <!-- Gallery Slider Section -->
+        <div class="gallery-container">
+            <div class="gallery-main-wrapper" id="gallery-main-wrapper">
+                <div class="gallery-main" id="gallery-main">
+                    <!-- Main slider items will be injected here -->
+                </div>
+                <button id="gallery-prev" class="gallery-nav-btn prev">
+                    <i data-lucide="chevron-left"></i>
+                </button>
+                <button id="gallery-next" class="gallery-nav-btn next">
+                    <i data-lucide="chevron-right"></i>
+                </button>
+                <div class="gallery-dots" id="gallery-dots">
+                    <!-- Dots will be injected here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Dynamic Hero Text Content -->
+        <section class="section container" style="padding-bottom: 0;">
+            <div class="hero-content-bottom" style="text-align: center;">
+                <h1 id="hero-title" class="animate-fade-in"
+                    style="color: var(--text-color); text-shadow: none; margin-bottom: 0.5rem;"></h1>
+                <p id="hero-paragraph" class="animate-fade-in"
+                    style="animation-delay: 0.2s; color: var(--text-color); opacity: 0.8;"></p>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="section container">
+            <h2 class="section-title" style="margin-bottom: 1.5rem;">Produk Unggulan</h2>
+            <div class="product-grid" id="product-grid">
+                <!-- Products will be injected here -->
+            </div>
+        </section>
+
+        <!-- Promo Section -->
+        <section class="section container" id="promo-container">
+            <div class="promo-section" id="promo-content">
+                <!-- Promo content will be injected here -->
+            </div>
+        </section>
+
+        <div style="height: 80px;"></div> <!-- Spacer for nav bar -->
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="nav-bar">
+        <a href="index.html" class="nav-item active">
+            <i data-lucide="home"></i>
+            <span>Beranda</span>
+        </a>
+        <a href="locations.html" class="nav-item">
+            <i data-lucide="map-pin"></i>
+            <span>Lokasi</span>
+        </a>
+        <a href="admin.html" class="nav-item">
+            <i data-lucide="user-cog"></i>
+            <span>Admin</span>
+        </a>
+    </nav>
+
+    <!-- Image Preview Modal -->
+    <div id="image-modal" class="image-modal">
+        <div class="image-modal-close">&times;</div>
+        <img id="modal-img" class="image-modal-content" src="" alt="Preview">
+    </div>
+
+    <script type="module" src="main.js"></script>
+</body>
+
+</html>

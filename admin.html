@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - InfoST</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .admin-section {
+            display: none;
+            padding: 1rem;
+        }
+
+        .admin-section.active {
+            display: block;
+        }
+
+        .admin-nav {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding: 1rem;
+            background: white;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            -webkit-overflow-scrolling: touch;
+            /* Smooth scroll on iOS */
+            scrollbar-width: none;
+            /* Firefox */
+        }
+
+        .admin-nav::-webkit-scrollbar {
+            display: none;
+            /* Chrome/Safari */
+        }
+
+        .admin-nav-btn {
+            white-space: nowrap;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+            background: white;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .admin-nav-btn.active {
+            background: var(--panel-color);
+            color: white;
+            border-color: var(--panel-color);
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: var(--panel-color);
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(26px);
+        }
+    </style>
+</head>
+
+<body style="background: #f0f2f5;">
+    <div id="app">
+        <header class="container" style="padding-top: 1rem; background: white;">
+            <h1 style="font-size: 1.5rem;">Dashboard Admin</h1>
+            <p style="opacity: 0.6; font-size: 0.8rem;">Kelola konten website InfoST</p>
+        </header>
+
+        <nav class="admin-nav">
+            <button class="admin-nav-btn active" onclick="showSection('hero')">Hero Section</button>
+            <button class="admin-nav-btn" onclick="showSection('content')">Teks & Tema</button>
+            <button class="admin-nav-btn" onclick="showSection('products-section')">Kelola Produk</button>
+            <button class="admin-nav-btn" onclick="showSection('promo')">Program Promo</button>
+            <button class="admin-nav-btn" onclick="showSection('gallery-section')">Kelola Galeri</button>
+        </nav>
+
+        <!-- Hero Section Manager -->
+        <div id="hero" class="admin-section active container">
+            <div class="card admin-card">
+                <h3>Kelola Slide Hero</h3>
+                <p style="font-size: 0.8rem; margin-bottom: 1rem; opacity: 0.7;">Tambah atau hapus gambar/video untuk
+                    tampilan slideshow hero.</p>
+
+                <div id="slide-list" style="margin-bottom: 2rem;">
+                    <!-- Slide list will be injected here -->
+                </div>
+
+                <hr style="margin-bottom: 1.5rem; border: none; border-top: 1px solid #eee;">
+
+                <h4>Tambah Slide Baru</h4>
+                <form id="hero-form" style="margin-top: 1rem;">
+                    <div class="form-group">
+                        <label>Tipe Media</label>
+                        <select id="hero-type" class="form-control">
+                            <option value="image">Gambar</option>
+                            <option value="video">Video</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Upload Media (File)</label>
+                        <input type="file" id="hero-file" class="form-control" accept="image/*,video/*">
+                    </div>
+                    <div class="form-group">
+                        <label>Atau URL Media</label>
+                        <input type="text" id="hero-url" class="form-control" placeholder="https://...">
+                    </div>
+
+                    <div id="hero-preview-container" style="margin-bottom: 1rem; display: none;">
+                        <label>Preview:</label>
+                        <div id="hero-preview"
+                            style="width: 100%; height: 150px; border-radius: 10px; overflow: hidden; background: #eee; margin-top: 0.5rem;">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-full">Tambah ke Slide</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Content Manager -->
+        <div id="content" class="admin-section container">
+            <div class="card admin-card">
+                <h3>Update Teks Tema</h3>
+                <form id="content-form">
+                    <div class="form-group">
+                        <label>Judul Tema</label>
+                        <input type="text" id="hero-title-input" class="form-control"
+                            placeholder="Masukan judul tema...">
+                    </div>
+                    <div class="form-group">
+                        <label>Paragraf Pesan</label>
+                        <textarea id="hero-para-input" class="form-control" rows="4"
+                            placeholder="Masukan pesan produk..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-full">Simpan Perubahan</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Product Manager -->
+        <div id="products-section" class="admin-section container">
+            <div class="card admin-card">
+                <h3>Daftar Produk</h3>
+                <p style="font-size: 0.8rem; margin-bottom: 1rem; opacity: 0.7;">Kelola produk unggulan yang tampil di
+                    halaman depan.</p>
+
+                <div id="product-list" style="margin-bottom: 2rem;">
+                    <!-- Product list will be injected here -->
+                </div>
+
+                <hr style="margin-bottom: 1.5rem; border: none; border-top: 1px solid #eee;">
+
+                <h4 id="product-form-title">Tambah Produk Baru</h4>
+                <form id="product-form" style="margin-top: 1rem;">
+                    <input type="hidden" id="product-edit-id">
+                    <div class="form-group">
+                        <label>Nama Produk</label>
+                        <input type="text" id="product-name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Spesifikasi / Deskripsi Singkat</label>
+                        <input type="text" id="product-spec" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Gambar Produk (File)</label>
+                        <input type="file" id="product-file" class="form-control" accept="image/*">
+                    </div>
+                    <div class="form-group">
+                        <label>Atau URL Gambar</label>
+                        <input type="text" id="product-url" class="form-control" placeholder="https://...">
+                    </div>
+
+                    <div id="product-preview-container" style="margin-bottom: 1rem; display: none;">
+                        <label>Preview:</label>
+                        <div id="product-preview"
+                            style="width: 100px; height: 100px; border-radius: 10px; overflow: hidden; background: #eee; margin-top: 0.5rem;">
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button type="submit" id="product-submit-btn" class="btn btn-primary" style="flex: 1;">Tambah
+                            Produk</button>
+                        <button type="button" id="product-cancel-btn" class="btn"
+                            style="display: none; background: #666; color: white;">Batal</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Promo Manager -->
+        <div id="promo" class="admin-section container">
+            <div class="card admin-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3>Program Promo</h3>
+                    <div style="display: flex; align-items: center; gap: 0.8rem;">
+                        <span id="promo-status-text" style="font-size: 0.8rem; font-weight: 600; color: #666;">Tidak
+                            Aktif</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="promo-active">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <form id="promo-form">
+                    <div class="form-group">
+                        <label>Tema Promo</label>
+                        <input type="text" id="promo-title" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Keterangan Promo</label>
+                        <textarea id="promo-desc" class="form-control" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Gambar Promo (File)</label>
+                        <input type="file" id="promo-image-file" class="form-control" accept="image/*">
+                    </div>
+                    <div class="form-group">
+                        <label>Atau Gambar Promo (URL)</label>
+                        <input type="text" id="promo-image" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Teks Tombol (CTA)</label>
+                        <input type="text" id="promo-cta" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>URL Tujuan Promo (Instagram/Web)</label>
+                        <input type="text" id="promo-url" class="form-control" placeholder="https://instagram.com/...">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-full">Update Promo</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Gallery Manager -->
+        <div id="gallery-section" class="admin-section container">
+            <div class="card admin-card">
+                <h3>Kelola Galeri Slider</h3>
+                <p style="font-size: 0.8rem; margin-bottom: 1rem; opacity: 0.7;">Tambah atau hapus foto untuk slider di
+                    halaman depan.</p>
+
+                <form id="info-bar-form"
+                    style="margin-bottom: 1.5rem; background: #f8f9fa; padding: 1rem; border-radius: 12px; border: 1px solid #eee;">
+                    <div class="form-group" style="margin-bottom: 0.8rem;">
+                        <label style="font-size: 0.85rem;">Teks Info Bar (Hitam)</label>
+                        <input type="text" id="info-bar-input" class="form-control"
+                            placeholder="Masukan teks info bar...">
+                    </div>
+                    <button type="submit" class="btn btn-primary"
+                        style="padding: 0.5rem 1rem; font-size: 0.8rem; min-width: auto; width: auto;">Simpan
+                        Teks</button>
+                </form>
+
+                <div id="gallery-list"
+                    style="margin-bottom: 2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem;">
+                    <!-- Gallery list will be injected here -->
+                </div>
+
+                <hr style="margin-bottom: 1.5rem; border: none; border-top: 1px solid #eee;">
+
+                <h4>Tambah Foto Galeri</h4>
+                <form id="gallery-form" style="margin-top: 1rem;">
+                    <div class="form-group">
+                        <label>Foto Galeri (File)</label>
+                        <input type="file" id="gallery-file" class="form-control" accept="image/*">
+                    </div>
+                    <div class="form-group">
+                        <label>Atau URL Foto</label>
+                        <input type="text" id="gallery-url" class="form-control" placeholder="https://...">
+                    </div>
+
+                    <div id="gallery-preview-container" style="margin-bottom: 1rem; display: none;">
+                        <label>Preview:</label>
+                        <div id="gallery-preview"
+                            style="width: 100%; height: 150px; border-radius: 10px; overflow: hidden; background: #eee; margin-top: 0.5rem;">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-full">Tambah ke Galeri</button>
+                </form>
+            </div>
+        </div>
+
+        <div style="height: 100px;"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="nav-bar">
+        <a href="index.html" class="nav-item">
+            <i data-lucide="home"></i>
+            <span>Beranda</span>
+        </a>
+        <a href="locations.html" class="nav-item">
+            <i data-lucide="map-pin"></i>
+            <span>Lokasi</span>
+        </a>
+        <a href="admin.html" class="nav-item active">
+            <i data-lucide="user-cog"></i>
+            <span>Admin</span>
+        </a>
+    </nav>
+
+    <script type="module" src="admin.js"></script>
+    <script>
+        function showSection(id) {
+            document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.admin-nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+
+</html>
